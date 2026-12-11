@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Crestview Civic &amp; Community Hub</title>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">C</span>
+        <span>
+          <strong>Crestview Hub</strong>
+          <span class="logo-sub">Civic &amp; Community Portal</span>
+        </span>
+      </a>
+      <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      <nav aria-label="Main navigation">
+        <ul id="main-menu" class="menu">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="notices.html">Notices</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="organisation.html">Organisation</a></li>
+          <li><a href="support.html" class="btn-nav">Support Desk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home-page">
+    <section class="hero-band">
+      <div class="wrap hero-split">
+        <div>
+          <span class="tag">Crestview Civic &amp; Community Hub</span>
+          <h1>Transparent Community Updates, Operational Notices &amp; Shared Resources</h1>
+          <p>
+            Crestview Hub connects regional chapters, volunteers, and community members with verified
+            operational bulletins, policy manuals, and direct stakeholder support—hosted reliably on AWS.
+          </p>
+          <div class="actions">
+            <a href="notices.html" class="btn btn-solid">Browse Notice Board</a>
+            <a href="library.html" class="btn btn-outline">Open Document Library</a>
+          </div>
+          <div class="release-chip" id="release-chip">
+            <span>Release <strong id="hub-release">v1.0.0</strong> &bull; Build <code id="hub-build">2026.12.11-001</code></span>
+          </div>
+        </div>
+
+        <aside class="stat-panel" aria-label="Hub status">
+          <h2>Live Hub Overview</h2>
+          <div class="stat-row"><span>Published Notices</span><strong id="stat-notices">4</strong></div>
+          <div class="stat-row"><span>Library Documents</span><strong id="stat-docs">4</strong></div>
+          <div class="stat-row"><span>Backend Architecture</span><strong>API Gateway + Lambda + DynamoDB</strong></div>
+          <div class="stat-row"><span>Last Sync</span><strong id="stat-date">2026-12-11</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Hub Modules</h2>
+        <div class="grid-cards">
+          <article class="panel">
+            <div class="panel-meta"><span class="pill">Live Feed</span><span>DynamoDB Backed</span></div>
+            <h3>Community Notice Board</h3>
+            <p>Filter urgent advisories, workshop schedules, and governance updates, or post a new notice.</p>
+            <a href="notices.html" class="btn btn-outline">Go to Notices &rarr;</a>
+          </article>
+          <article class="panel">
+            <div class="panel-meta"><span class="pill">Archive</span><span>Downloads</span></div>
+            <h3>Policy &amp; Resource Library</h3>
+            <p>Access field manuals, grant templates, and quarterly impact briefs with instant summaries.</p>
+            <a href="library.html" class="btn btn-outline">Go to Library &rarr;</a>
+          </article>
+          <article class="panel">
+            <div class="panel-meta"><span class="pill">Helpdesk</span><span>Ticketing</span></div>
+            <h3>Stakeholder Support Desk</h3>
+            <p>Log support tickets or inquiries directly to our cloud database and track recent submissions.</p>
+            <a href="support.html" class="btn btn-outline">Open Support Desk &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-tinted">
+      <div class="wrap">
+        <h2>Recent Notices</h2>
+        <div id="home-notices" class="grid-cards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>&copy; 2026 Crestview Civic &amp; Community Hub. Deployed via Terraform &amp; GitHub Actions.</span>
+      <span>Release <strong id="foot-release">v1.0.0</strong> | Build <code id="foot-build">2026.12.11-001</code> | <a href="build.json">build.json</a></span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>

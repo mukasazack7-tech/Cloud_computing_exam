@@ -1,0 +1,6 @@
+aws_region           = "eu-north-1"
+hub_name             = "crestview-hub"
+stage                = "prod"
+github_repo          = "mukasazack7-tech/Cloud_computing_exam"
+deploy_branch        = "main"
+create_oidc_provider = true

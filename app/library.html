@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library | Crestview Civic &amp; Community Hub</title>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">C</span>
+        <span><strong>Crestview Hub</strong><span class="logo-sub">Civic &amp; Community Portal</span></span>
+      </a>
+      <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      <nav aria-label="Main navigation">
+        <ul id="main-menu" class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="notices.html">Notices</a></li>
+          <li><a href="library.html" class="active">Library</a></li>
+          <li><a href="organisation.html">Organisation</a></li>
+          <li><a href="support.html" class="btn-nav">Support Desk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="library-page">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="tag">Documents</span>
+        <h1>Policy &amp; Resource Library</h1>
+        <p>Browse field manuals, application templates, and governance briefs.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="filter-bar">
+            <button type="button" class="chip-btn selected" data-doc-type="all">All</button>
+            <button type="button" class="chip-btn" data-doc-type="manual">Manuals</button>
+            <button type="button" class="chip-btn" data-doc-type="template">Templates</button>
+            <button type="button" class="chip-btn" data-doc-type="brief">Briefs</button>
+          </div>
+          <input type="search" id="doc-query" class="search-field" placeholder="Search library..." />
+        </div>
+        <div id="library-grid" class="grid-cards"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="doc-dialog" class="dialog" hidden role="dialog" aria-modal="true">
+    <div class="dialog-box">
+      <button type="button" class="dialog-close" data-close-dialog>&times;</button>
+      <span id="dlg-type" class="pill">Document</span>
+      <h3 id="dlg-title">Title</h3>
+      <p id="dlg-desc"></p>
+      <p id="dlg-format"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-solid" id="dlg-download">Download Brief (.txt)</button>
+        <button type="button" class="btn btn-outline" data-close-dialog>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>&copy; 2026 Crestview Civic &amp; Community Hub.</span>
+      <span>Release <strong id="foot-release">v1.0.0</strong> | Build <code id="foot-build">2026.12.11-001</code></span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>

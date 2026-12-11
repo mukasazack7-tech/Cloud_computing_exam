@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organisation | Crestview Civic &amp; Community Hub</title>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">C</span>
+        <span><strong>Crestview Hub</strong><span class="logo-sub">Civic &amp; Community Portal</span></span>
+      </a>
+      <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      <nav aria-label="Main navigation">
+        <ul id="main-menu" class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="notices.html">Notices</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="organisation.html" class="active">Organisation</a></li>
+          <li><a href="support.html" class="btn-nav">Support Desk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="organisation-page">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="tag">Governance</span>
+        <h1>About Crestview Civic Organisation</h1>
+        <p>Regional coordination, volunteer chapters, and stakeholder governance.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap two-col">
+        <div>
+          <h2>Who We Serve</h2>
+          <p>
+            Crestview Civic &amp; Community Hub supports local civic initiatives, community education,
+            and transparent resource allocation across partner chapters.
+          </p>
+          <ul>
+            <li><strong>Service Hours:</strong> Mon–Fri, 08:00 – 17:00 EAT</li>
+            <li><strong>Email:</strong> coordinator@crestview-hub.example</li>
+            <li><strong>Cloud Platform:</strong> Amazon S3, API Gateway, Lambda &amp; DynamoDB</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Common Questions</h2>
+          <details open>
+            <summary>How are hub updates released?</summary>
+            <p>Every change merged to <code>main</code> passes automated tests and Terraform checks before deploying via GitHub Actions OIDC.</p>
+          </details>
+          <details>
+            <summary>Where are notices and support tickets stored?</summary>
+            <p>All notices and tickets are persisted in Amazon DynamoDB tables managed by Terraform.</p>
+          </details>
+          <details>
+            <summary>How do I verify the active release?</summary>
+            <p>Inspect the footer build badge or open <a href="build.json"><code>build.json</code></a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>&copy; 2026 Crestview Civic &amp; Community Hub.</span>
+      <span>Release <strong id="foot-release">v1.0.0</strong> | Build <code id="foot-build">2026.12.11-001</code></span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>

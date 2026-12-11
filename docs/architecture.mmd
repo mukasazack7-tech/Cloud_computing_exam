@@ -1,0 +1,17 @@
+flowchart TD
+    Engineer["Developer (Mukasa Zakalia)\nGit, Node.js, Terraform CLI"] -->|"Push / Pull Request"| Repo["GitHub Repository\n(app/, backend/, terraform/, tests/, .github/)"]
+
+    Repo -->|"verify.yml"| CI["CI Checks\n• node --test tests/*.test.js\n• terraform fmt -check & validate"]
+    Repo -->|"release.yml (main)"| CD["CD Release\n• Precheck tests\n• OIDC AssumeRole\n• aws s3 sync app/"]
+
+    Engineer -->|"terraform apply"| AWSCloud
+    CD -->|"JWT -> AssumeRoleWithWebIdentity"| OIDC["AWS IAM OIDC\ncrestview-hub-prod-gha-release"]
+
+    subgraph AWSCloud["AWS Account (Separate Account)"]
+        OIDC -->|"Scoped S3 Sync"| S3["Amazon S3 Website\n(index, notices, library, organisation, support)"]
+        APIGW["API Gateway HTTP API\n/api/*"] --> Lambda["AWS Lambda (Node.js 22)\ncrestview-hub-prod-api"]
+        Lambda --> DDB["Amazon DynamoDB\n• crestview-hub-prod-notices\n• crestview-hub-prod-tickets"]
+    end
+
+    Stakeholders["Community Users"] -->|"HTTP GET"| S3
+    Stakeholders -->|"HTTPS GET/POST"| APIGW

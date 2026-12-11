@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notices | Crestview Civic &amp; Community Hub</title>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">C</span>
+        <span><strong>Crestview Hub</strong><span class="logo-sub">Civic &amp; Community Portal</span></span>
+      </a>
+      <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      <nav aria-label="Main navigation">
+        <ul id="main-menu" class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="notices.html" class="active">Notices</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="organisation.html">Organisation</a></li>
+          <li><a href="support.html" class="btn-nav">Support Desk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="notices-page">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="tag">Bulletins</span>
+        <h1>Community Notice Board</h1>
+        <p>Search operational updates, workshops, and governance advisories stored in DynamoDB.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="filter-bar">
+            <button type="button" class="chip-btn selected" data-notice-cat="all">All</button>
+            <button type="button" class="chip-btn" data-notice-cat="operations">Operations</button>
+            <button type="button" class="chip-btn" data-notice-cat="workshops">Workshops</button>
+            <button type="button" class="chip-btn" data-notice-cat="governance">Governance</button>
+          </div>
+          <input type="search" id="notice-query" class="search-field" placeholder="Filter notices by keyword..." />
+        </div>
+        <div id="notices-grid" class="grid-cards"></div>
+        <p id="notices-none" hidden>No notices match your filter criteria.</p>
+      </div>
+    </section>
+
+    <section class="block block-tinted">
+      <div class="wrap two-col">
+        <div>
+          <h2>Post a New Notice</h2>
+          <p>Authorized coordinators can publish a notice directly to the DynamoDB notice board.</p>
+        </div>
+        <form id="notice-form" class="form-box" novalidate>
+          <div class="field">
+            <label for="n-title">Notice Headline</label>
+            <input id="n-title" type="text" required placeholder="e.g. Regional Chapter Quarterly Sync" />
+          </div>
+          <div class="field">
+            <label for="n-cat">Category</label>
+            <select id="n-cat">
+              <option value="operations">Operations</option>
+              <option value="workshops">Workshops</option>
+              <option value="governance">Governance</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="n-priority">Priority</label>
+            <select id="n-priority">
+              <option value="advisory">Advisory</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="n-details">Details</label>
+            <textarea id="n-details" rows="3" required placeholder="Enter full notice details (10+ characters)..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-solid">Publish Notice</button>
+          <p id="notice-status" class="msg-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>&copy; 2026 Crestview Civic &amp; Community Hub.</span>
+      <span>Release <strong id="foot-release">v1.0.0</strong> | Build <code id="foot-build">2026.12.11-001</code></span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>

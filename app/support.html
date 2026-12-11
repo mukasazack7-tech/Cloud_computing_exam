@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Desk | Crestview Civic &amp; Community Hub</title>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">C</span>
+        <span><strong>Crestview Hub</strong><span class="logo-sub">Civic &amp; Community Portal</span></span>
+      </a>
+      <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false">Menu</button>
+      <nav aria-label="Main navigation">
+        <ul id="main-menu" class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="notices.html">Notices</a></li>
+          <li><a href="library.html">Library</a></li>
+          <li><a href="organisation.html">Organisation</a></li>
+          <li><a href="support.html" class="btn-nav active">Support Desk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="support-page">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="tag">Helpdesk</span>
+        <h1>Stakeholder Support Desk</h1>
+        <p>Submit a support ticket or resource request directly to our DynamoDB-backed helpdesk.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap two-col">
+        <div>
+          <h2>Recent Tickets</h2>
+          <p>Submitted tickets are persisted in Amazon DynamoDB and listed below.</p>
+          <ul id="ticket-history"></ul>
+        </div>
+        <form id="ticket-form" class="form-box" novalidate>
+          <div class="field">
+            <label for="t-name">Your Name</label>
+            <input id="t-name" type="text" required placeholder="e.g. Mukasa Zakalia" />
+          </div>
+          <div class="field">
+            <label for="t-email">Email</label>
+            <input id="t-email" type="email" required placeholder="zakalia@example.org" />
+          </div>
+          <div class="field">
+            <label for="t-dept">Department</label>
+            <select id="t-dept">
+              <option value="operations">Operations</option>
+              <option value="workshops">Workshops</option>
+              <option value="library">Document Library</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t-desc">Ticket Description</label>
+            <textarea id="t-desc" rows="4" required placeholder="Describe your request (10+ characters)..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-solid">Submit Ticket</button>
+          <p id="ticket-status" class="msg-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>&copy; 2026 Crestview Civic &amp; Community Hub.</span>
+      <span>Release <strong id="foot-release">v1.0.0</strong> | Build <code id="foot-build">2026.12.11-001</code></span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+name: Release Hub to AWS
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  precheck:
+    name: Pre-Release Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test tests/hub.test.js tests/api.test.js
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - working-directory: terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+
+  publish:
+    name: Sync Static Hub via OIDC
+    needs: precheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'eu-north-1' }}
+      - run: aws sts get-caller-identity
+      - run: |
+          aws s3 sync app/ "s3://${{ vars.S3_BUCKET_NAME }}" --delete --exclude "index.html" --exclude "build.json"
+          aws s3 cp app/index.html "s3://${{ vars.S3_BUCKET_NAME }}/index.html" --cache-control "no-cache, no-store, must-revalidate"
+          aws s3 cp app/build.json "s3://${{ vars.S3_BUCKET_NAME }}/build.json" --cache-control "no-cache, no-store, must-revalidate"
+      - if: vars.WEBSITE_URL != ''
+        run: |
+          curl -fsSL "${{ vars.WEBSITE_URL }}" | grep -q "Crestview"
+          curl -fsSL "${{ vars.WEBSITE_URL }}/build.json"

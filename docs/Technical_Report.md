@@ -8,8 +8,8 @@
 **Registration Number:** SEP24BCS/4516U/H  
 **Submission Date:** December 2026  
 **GitHub Repository URL:** `https://github.com/mukasazack7-tech/Cloud_computing_exam`  
-**Deployed Application URL:** `[INSERT ZAKALIA S3 WEBSITE URL]`  
-**Backend API URL:** `[INSERT ZAKALIA API GATEWAY URL]`  
+**Deployed Application URL:** `http://crestview-hub-prod-a22fa570.s3-website.eu-north-1.amazonaws.com`  
+**Backend API URL:** `https://vifzfidvya.execute-api.eu-north-1.amazonaws.com`  
 
 ---
 
